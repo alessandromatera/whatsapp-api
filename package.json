@@ -1,0 +1,47 @@
+{
+  "name": "node-red-contrib-whatsapp-api",
+  "version": "0.1.0",
+  "description": "Node-RED nodes for WhatsApp Web automation over Baileys.",
+  "license": "UNLICENSED",
+  "main": "dist/nodes/whatsapp-api.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && npm run typecheck && node scripts/build-bundle.mjs && node scripts/copy-static.mjs",
+    "publish:dry-run": "npm publish --dry-run",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "baileys",
+    "node-red",
+    "node-red-contrib",
+    "whatsapp",
+    "whatsapp-web"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@whiskeysockets/baileys": "6.7.20",
+    "@types/node": "^22.13.14",
+    "esbuild": "^0.27.4",
+    "qrcode": "^1.5.4",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "whatsapp-api": "dist/nodes/whatsapp-api.js"
+    }
+  }
+}
