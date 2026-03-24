@@ -55,6 +55,33 @@ class FakeStore implements MessageStoreLike {
   }
 }
 
+class DeferredStore extends FakeStore {
+  private appendRelease?: () => void;
+  private readonly appendReady = new Promise<void>((resolve) => {
+    this.appendRelease = resolve;
+  });
+
+  override async append(messages: NormalizedMessage[]): Promise<void> {
+    await this.appendReady;
+    await super.append(messages);
+
+    for (const message of messages) {
+      const chatId = message.chatId ?? message.peer?.id;
+      if (!chatId) {
+        continue;
+      }
+
+      const history = this.history.get(chatId) ?? [];
+      history.push(message);
+      this.history.set(chatId, history);
+    }
+  }
+
+  releaseAppend(): void {
+    this.appendRelease?.();
+  }
+}
+
 class FakeSocket implements MessagingSocketLike {
   public ev = {
     on: () => undefined,
@@ -223,6 +250,59 @@ describe("WhatsAppRuntimeClient", () => {
     });
   });
 
+  it("waits for pending store sync before reading history", async () => {
+    const store = new DeferredStore();
+    const sessionController = new FakeSessionController(
+      {
+        label: "Connected",
+        state: "connected"
+      },
+      new FakeSocket()
+    );
+
+    const runtime = new WhatsAppRuntimeClient({
+      dataDir: "/tmp/whatsapp-runtime",
+      messageStore: store,
+      reconnectMaxMs: 30000,
+      reconnectMinMs: 2000,
+      sessionController
+    });
+
+    sessionController.emitMessage({
+      chatId: "393331234567@s.whatsapp.net",
+      messageId: "LIVE-1",
+      outgoing: false,
+      peer: {
+        id: "393331234567@s.whatsapp.net",
+        ref: "393331234567@s.whatsapp.net",
+        type: "user"
+      },
+      text: "live item"
+    });
+
+    let resolved = false;
+    const historyPromise = runtime
+      .getHistory({
+        includeRaw: false,
+        limit: 10,
+        peer: "393331234567",
+        unreadOnly: false
+      })
+      .then((messages) => {
+        resolved = true;
+        return messages;
+      });
+
+    await Promise.resolve();
+    expect(resolved).toBe(false);
+
+    store.releaseAppend();
+
+    const messages = await historyPromise;
+    expect(messages).toHaveLength(1);
+    expect(messages[0]?.messageId).toBe("LIVE-1");
+  });
+
   it("sends text through the connected WhatsApp socket", async () => {
     const store = new FakeStore();
     const runtime = new WhatsAppRuntimeClient({
@@ -339,7 +419,7 @@ describe("WhatsAppRuntimeClient", () => {
       new FakeSocket()
     );
 
-    new WhatsAppRuntimeClient({
+    const runtime = new WhatsAppRuntimeClient({
       dataDir: "/tmp/whatsapp-runtime",
       messageStore: store,
       reconnectMaxMs: 30000,
@@ -351,8 +431,64 @@ describe("WhatsAppRuntimeClient", () => {
       chatId: "393331234567@s.whatsapp.net",
       unreadCount: 4
     });
-    await Promise.resolve();
+    await runtime.getHistory({
+      includeRaw: false,
+      limit: 1,
+      peer: "393331234567",
+      unreadOnly: false
+    });
 
     expect(store.unreadCounts.get("393331234567@s.whatsapp.net")).toBe(4);
+  });
+
+  it("tracks unread chats for consumers of the runtime client", async () => {
+    const store = new FakeStore();
+    const sessionController = new FakeSessionController(
+      {
+        label: "Connected",
+        state: "connected"
+      },
+      new FakeSocket()
+    );
+    const runtime = new WhatsAppRuntimeClient({
+      dataDir: "/tmp/whatsapp-runtime",
+      messageStore: store,
+      reconnectMaxMs: 30000,
+      reconnectMinMs: 2000,
+      sessionController
+    });
+    const unreadUpdates: ChatUnreadUpdate[] = [];
+
+    const removeUnreadListener = runtime.onChatUnread((update) => {
+      unreadUpdates.push(update);
+    });
+
+    sessionController.emitChatUnread({
+      chatId: "393331234567@s.whatsapp.net",
+      unreadCount: 2
+    });
+    await Promise.resolve();
+
+    expect(unreadUpdates).toEqual([
+      {
+        chatId: "393331234567@s.whatsapp.net",
+        unreadCount: 2
+      }
+    ]);
+    expect(runtime.getUnreadChats()).toEqual([
+      {
+        chatId: "393331234567@s.whatsapp.net",
+        unreadCount: 2
+      }
+    ]);
+
+    sessionController.emitChatUnread({
+      chatId: "393331234567@s.whatsapp.net",
+      unreadCount: 0
+    });
+    await Promise.resolve();
+
+    expect(runtime.getUnreadChats()).toEqual([]);
+    removeUnreadListener();
   });
 });

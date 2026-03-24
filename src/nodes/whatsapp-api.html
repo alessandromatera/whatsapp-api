@@ -53,11 +53,16 @@
     <label for="node-input-includeRaw"><i class="fa fa-code"></i> Include Raw</label>
     <input type="checkbox" id="node-input-includeRaw" style="width:auto" />
   </div>
+  <div class="form-row">
+    <label for="node-input-unreadOnly"><i class="fa fa-envelope"></i> Unread Only</label>
+    <input type="checkbox" id="node-input-unreadOnly" style="width:auto" />
+  </div>
 </script>
 
 <script type="text/html" data-help-name="whatsapp-api-in">
   <p>Emits normalized incoming WhatsApp messages from the configured session.</p>
   <p><code>msg.payload</code> contains the message body. <code>msg.whatsapp</code> carries normalized WhatsApp metadata.</p>
+  <p>When <code>Unread Only</code> is enabled, the node replays only incoming messages that WhatsApp still marks unread in the local synced store.</p>
 </script>
 
 <script type="text/html" data-template-name="whatsapp-api-send">
@@ -314,7 +319,8 @@
       defaults: {
         account: { required: true, type: "whatsapp-api-config" },
         includeRaw: { value: false },
-        name: { value: "" }
+        name: { value: "" },
+        unreadOnly: { value: false }
       },
       icon: "font-awesome/fa-inbox",
       inputs: 0,

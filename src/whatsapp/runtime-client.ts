@@ -9,6 +9,7 @@ import { SessionController } from "./session-controller";
 import type {
   AuthState,
   AuthStatus,
+  ChatUnreadUpdate,
   HistoryRequest,
   MessageStoreLike,
   NormalizedMessage,
@@ -20,6 +21,7 @@ import type {
 import { formatError, guessMimeType, peerInputFromValue } from "./utils";
 
 interface RuntimeEvents {
+  chatUnread: [ChatUnreadUpdate];
   message: [NormalizedMessage];
   status: [AuthStatus];
 }
@@ -89,6 +91,8 @@ export class WhatsAppRuntimeClient {
   private reconnectTimer?: NodeJS.Timeout;
   private readonly sessionController: SessionControllerLike;
   private shuttingDown = false;
+  private storeSync: Promise<void> = Promise.resolve();
+  private readonly unreadCounts = new Map<string, number>();
 
   constructor(private readonly options: RuntimeClientOptions) {
     this.messageStore = options.messageStore ?? new PersistedMessageStore(join(options.dataDir, "messages.json"));
@@ -96,16 +100,19 @@ export class WhatsAppRuntimeClient {
     this.sessionController = options.sessionController ?? new SessionController();
 
     this.sessionController.onMessage((message) => {
-      void this.messageStore.append([message]).catch(() => {
-        return;
-      });
+      void this.queueStoreSync(() => this.messageStore.append([message]));
       this.events.emit("message", message);
     });
 
     this.sessionController.onChatUnread((update) => {
-      void this.messageStore.setUnreadCount(update.chatId, update.unreadCount).catch(() => {
-        return;
-      });
+      if (update.unreadCount > 0) {
+        this.unreadCounts.set(update.chatId, update.unreadCount);
+      } else {
+        this.unreadCounts.delete(update.chatId);
+      }
+
+      void this.queueStoreSync(() => this.messageStore.setUnreadCount(update.chatId, update.unreadCount));
+      this.events.emit("chatUnread", update);
     });
 
     this.sessionController.onStatus((status) => {
@@ -127,6 +134,7 @@ export class WhatsAppRuntimeClient {
     this.shuttingDown = true;
     this.clearReconnectTimer();
     await this.ready;
+    await this.flushStoreSync();
     await this.sessionController.disconnect();
   }
 
@@ -134,15 +142,18 @@ export class WhatsAppRuntimeClient {
     this.manualDisconnect = true;
     this.clearReconnectTimer();
     await this.ready;
+    await this.flushStoreSync();
     await this.sessionController.disconnect(options);
 
     if (options.clearSession) {
       await this.messageStore.clear();
+      this.unreadCounts.clear();
     }
   }
 
   async getHistory(request: HistoryRequest): Promise<NormalizedMessage[]> {
     await this.ready;
+    await this.flushStoreSync();
     const peer = peerInputFromValue(request.peer);
     return this.messageStore.getHistory(peer, {
       before: request.before,
@@ -154,6 +165,17 @@ export class WhatsAppRuntimeClient {
 
   getStatus(): AuthStatus {
     return this.sessionController.getStatus();
+  }
+
+  getUnreadChats(): ChatUnreadUpdate[] {
+    return [...this.unreadCounts.entries()].map(([chatId, unreadCount]) => ({
+      chatId,
+      unreadCount
+    }));
+  }
+
+  onChatUnread(listener: (update: ChatUnreadUpdate) => void): () => void {
+    return this.events.on("chatUnread", listener);
   }
 
   onMessage(listener: (message: NormalizedMessage) => void): () => void {
@@ -213,7 +235,7 @@ export class WhatsAppRuntimeClient {
 
     const response = await socket.sendMessage(peer, content);
     const normalized = normalizeMessage(response, true);
-    await this.messageStore.append([normalized]);
+    await this.queueStoreSync(() => this.messageStore.append([normalized]));
     return normalized;
   }
 
@@ -263,6 +285,16 @@ export class WhatsAppRuntimeClient {
       clearTimeout(this.reconnectTimer);
       this.reconnectTimer = undefined;
     }
+  }
+
+  private async flushStoreSync(): Promise<void> {
+    await this.storeSync;
+  }
+
+  private async queueStoreSync(task: () => Promise<void>): Promise<void> {
+    const nextSync = this.storeSync.catch(() => undefined).then(task);
+    this.storeSync = nextSync.catch(() => undefined);
+    await nextSync;
   }
 
   private async ensureConnectedSocket() {
