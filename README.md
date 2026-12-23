@@ -24,16 +24,16 @@ The nodes only read. They never send messages and never mark a chat as read.
 
 ## Install
 
+In the Node-RED editor, open **Manage palette > Install** and search for `@alessandromatera/node-red-whatsapp-api`, or run:
+
 ```bash
-npm install
-npm test
-npm run build
-npm pack
 cd ~/.node-red
-npm install /path/to/alessandromatera-node-red-whatsapp-api-0.3.0.tgz
+npm install @alessandromatera/node-red-whatsapp-api
 ```
 
 Then restart Node-RED.
+
+To build it from the source: `npm install`, `npm test`, `npm run build`, `npm pack`.
 
 ## Link your phone
 
