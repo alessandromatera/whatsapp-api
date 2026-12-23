@@ -78,7 +78,14 @@ The link survives restarts. After linking, wait a minute or two for the chats to
 
 **whatsapp media** needs `msg.payload = { chatId, id }`, the ids of a chat and of one of its messages, and returns the file as a Buffer in `msg.payload`. It raises an error if the file cannot be downloaded. Files over 20 MB are refused.
 
-An example flow is in Node-RED under Import > Examples.
+## Examples
+
+In the Node-RED editor, open **Import > Examples**, or copy a file from the [`examples`](examples) folder. The note at the top of each flow says what to fill in.
+
+- **Unread messages**: lists the unread messages of each chat when you press a button.
+- **New messages**: shows each message as it arrives.
+- **Download photos and voice messages**: saves the files of the unread chats in a folder.
+- **Hourly summary on Telegram**: summarises the unread messages with [Ollama](https://ollama.com) and sends them to Telegram. It also needs the `node-red-contrib-telegrambot` nodes.
 
 ## Your data
 

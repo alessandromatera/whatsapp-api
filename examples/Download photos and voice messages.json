@@ -1,0 +1,133 @@
+[
+  {
+    "id": "5c0e7a1b3d9f4c01",
+    "type": "comment",
+    "name": "Save the photos and voice messages of the unread chats",
+    "info": "1. Open the **unread** and **media** nodes and choose your WhatsApp account in both.\n2. Open **Choose the files** and write the folder where to save them.\n3. Press **Deploy**, then the button on **Download now**.\n\nOnly files that arrived while this version of the nodes was running can be downloaded. The others are listed by **Not downloaded**.",
+    "x": 290,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "5c0e7a1b3d9f4c02",
+    "type": "inject",
+    "name": "Download now",
+    "props": [],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 150,
+    "y": 120,
+    "wires": [
+      ["5c0e7a1b3d9f4c03"]
+    ]
+  },
+  {
+    "id": "5c0e7a1b3d9f4c03",
+    "type": "whatsapp-api-unread",
+    "account": "",
+    "chatKind": "all",
+    "chatMode": "all",
+    "chats": [],
+    "includeArchived": false,
+    "includeLocked": false,
+    "includeMuted": true,
+    "limitPerChat": 100,
+    "name": "",
+    "x": 350,
+    "y": 120,
+    "wires": [
+      ["5c0e7a1b3d9f4c04"]
+    ]
+  },
+  {
+    "id": "5c0e7a1b3d9f4c04",
+    "type": "function",
+    "name": "Choose the files",
+    "func": "// Where to save the files, for example \"/home/pi/whatsapp-files\"\nconst FOLDER = \"\";\n// Newest files to download each time\nconst LIMIT = 20;\n\nconst EXTENSIONS = { image: \"jpg\", voice: \"ogg\" };\n\nif (!FOLDER) {\n    node.error(\"Write the folder in this node first\", msg);\n    return null;\n}\nconst files = msg.payload\n    .flatMap(chat => chat.messages.map(message => ({ chatId: chat.id, ...message })))\n    .filter(message => EXTENSIONS[message.type])\n    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))\n    .slice(0, LIMIT);\n\nnode.status({ text: files.length + \" files\" });\n// One message per file. The id comes from the sender, so only safe characters go in the file name\nreturn [files.map(({ chatId, date, id, type }) => ({\n    payload: { chatId, id },\n    filename: FOLDER + \"/\" + date.slice(0, 10) + \"-\" + id.replace(/[^A-Za-z0-9]/g, \"\") + \".\" + EXTENSIONS[type]\n}))];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 120,
+    "wires": [
+      ["5c0e7a1b3d9f4c05"]
+    ]
+  },
+  {
+    "id": "5c0e7a1b3d9f4c05",
+    "type": "whatsapp-api-media",
+    "account": "",
+    "name": "",
+    "x": 750,
+    "y": 120,
+    "wires": [
+      ["5c0e7a1b3d9f4c06"]
+    ]
+  },
+  {
+    "id": "5c0e7a1b3d9f4c06",
+    "type": "file",
+    "name": "Save the file",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": false,
+    "createDir": true,
+    "overwriteFile": "true",
+    "encoding": "none",
+    "x": 930,
+    "y": 120,
+    "wires": [
+      ["5c0e7a1b3d9f4c07"]
+    ]
+  },
+  {
+    "id": "5c0e7a1b3d9f4c07",
+    "type": "debug",
+    "name": "Saved",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "filename",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1090,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "5c0e7a1b3d9f4c08",
+    "type": "catch",
+    "name": "Not downloaded",
+    "scope": ["5c0e7a1b3d9f4c03", "5c0e7a1b3d9f4c04", "5c0e7a1b3d9f4c05", "5c0e7a1b3d9f4c06"],
+    "uncaught": false,
+    "x": 160,
+    "y": 200,
+    "wires": [
+      ["5c0e7a1b3d9f4c09"]
+    ]
+  },
+  {
+    "id": "5c0e7a1b3d9f4c09",
+    "type": "debug",
+    "name": "Problem",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error.message",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 350,
+    "y": 200,
+    "wires": []
+  }
+]
