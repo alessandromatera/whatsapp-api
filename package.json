@@ -1,6 +1,6 @@
 {
   "name": "@alessandromatera/node-red-whatsapp-api",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Node-RED nodes that read unread WhatsApp messages from private and group chats.",
   "license": "MIT",
   "author": "Alessandro",
