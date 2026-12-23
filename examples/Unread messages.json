@@ -1,0 +1,57 @@
+[
+  {
+    "id": "5c0e7a1b3d9f4a01",
+    "type": "comment",
+    "name": "List the unread messages of each chat",
+    "info": "Open the **unread** node, add your WhatsApp account and press **Deploy**.\nThen open the account again and scan the QR code with the phone.\n\n`msg.payload` has one item per chat, with its unread messages.",
+    "x": 210,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "5c0e7a1b3d9f4a02",
+    "type": "inject",
+    "name": "Read now",
+    "props": [],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 140,
+    "y": 120,
+    "wires": [["5c0e7a1b3d9f4a03"]]
+  },
+  {
+    "id": "5c0e7a1b3d9f4a03",
+    "type": "whatsapp-api-unread",
+    "account": "",
+    "chatKind": "all",
+    "chatMode": "all",
+    "chats": [],
+    "includeArchived": false,
+    "includeLocked": false,
+    "includeMuted": true,
+    "limitPerChat": 100,
+    "name": "",
+    "x": 330,
+    "y": 120,
+    "wires": [["5c0e7a1b3d9f4a04"]]
+  },
+  {
+    "id": "5c0e7a1b3d9f4a04",
+    "type": "debug",
+    "name": "Unread chats",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 540,
+    "y": 120,
+    "wires": []
+  }
+]

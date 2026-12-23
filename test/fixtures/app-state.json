@@ -1,0 +1,45 @@
+{
+ "note": "Read/unread changes made on the phone while the app-state sync was broken, delivered in one batch after the fix.",
+ "me": {
+  "id": "3900000000001:57@s.whatsapp.net",
+  "lid": "10000000000001:57@lid",
+  "name": "Person 1"
+ },
+ "batches": [
+  {
+   "at": 1767226004927,
+   "events": {
+    "chats.update": [
+     {
+      "id": "10000000000038@lid",
+      "unreadCount": 0
+     },
+     {
+      "id": "10000000000016@lid",
+      "unreadCount": 0
+     },
+     {
+      "id": "10000000000004@lid",
+      "unreadCount": 0
+     },
+     {
+      "id": "120000000000000007@g.us",
+      "unreadCount": 0
+     },
+     {
+      "id": "120000000000000008@g.us",
+      "unreadCount": -1
+     },
+     {
+      "id": "120000000000000001@g.us",
+      "unreadCount": -1
+     },
+     {
+      "id": "120000000000000002@g.us",
+      "unreadCount": 0
+     }
+    ]
+   }
+  }
+ ]
+}

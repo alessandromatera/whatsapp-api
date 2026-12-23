@@ -1,0 +1,89 @@
+{
+ "note": "Reconnect: a message received and read while offline arrives once, type append, already with status 4 (READ). No separate receipt event.",
+ "me": {
+  "id": "3900000000001:57@s.whatsapp.net",
+  "lid": "10000000000001:57@lid",
+  "name": "Person 1"
+ },
+ "batches": [
+  {
+   "at": 1767226590272,
+   "events": {
+    "connection.update": {
+     "connection": "close"
+    }
+   }
+  },
+  {
+   "at": 1767226619909,
+   "events": {
+    "connection.update": {
+     "connection": "connecting",
+     "receivedPendingNotifications": false
+    }
+   }
+  },
+  {
+   "at": 1767226621026,
+   "events": {
+    "connection.update": {
+     "receivedPendingNotifications": true
+    }
+   }
+  },
+  {
+   "at": 1767226621130,
+   "events": {
+    "chats.update": [
+     {
+      "id": "10000000000036@lid",
+      "conversationTimestamp": 1767226597
+     }
+    ],
+    "messages.upsert": {
+     "type": "append",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "10000000000036@lid",
+        "remoteJidAlt": "3900000000019@s.whatsapp.net",
+        "fromMe": false,
+        "id": "MSG00394",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226597,
+       "pushName": "Person 52",
+       "status": 4,
+       "message": {
+        "conversation": "text 258",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000036@lid",
+      "notify": "Person 52"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226621148,
+   "events": {
+    "connection.update": {
+     "isOnline": false
+    }
+   }
+  },
+  {
+   "at": 1767226621148,
+   "events": {
+    "connection.update": {
+     "connection": "open"
+    }
+   }
+  }
+ ]
+}

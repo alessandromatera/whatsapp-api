@@ -1,45 +1,122 @@
 <script type="text/html" data-template-name="whatsapp-api-config">
   <div class="form-row">
     <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
-    <input type="text" id="node-config-input-name" placeholder="WhatsApp account" />
+    <input type="text" id="node-config-input-name" placeholder="WhatsApp" />
   </div>
   <div class="form-row">
-    <label for="node-config-input-reconnectMinMs"><i class="fa fa-repeat"></i> Reconnect Min</label>
-    <input type="number" id="node-config-input-reconnectMinMs" placeholder="2000" />
+    <label for="node-config-input-retentionDays"><i class="fa fa-clock-o"></i> Keep read</label>
+    <input type="number" min="1" id="node-config-input-retentionDays" style="width:80px" /> days
   </div>
   <div class="form-row">
-    <label for="node-config-input-reconnectMaxMs"><i class="fa fa-repeat"></i> Reconnect Max</label>
-    <input type="number" id="node-config-input-reconnectMaxMs" placeholder="30000" />
-  </div>
-  <div class="form-row">
-    <label for="node-config-input-dataDir"><i class="fa fa-folder-open"></i> Data Dir</label>
-    <input type="text" id="node-config-input-dataDir" placeholder="Default under Node-RED userDir" />
-  </div>
-
-  <div class="form-row whatsapp-api-auth-panel">
-    <label><i class="fa fa-whatsapp"></i> Session</label>
-    <div class="whatsapp-api-auth-body">
-      <div id="whatsapp-api-auth-status" class="form-tips">Save and deploy before connecting.</div>
-      <div class="whatsapp-api-auth-actions">
-        <a href="#" class="editor-button" id="whatsapp-api-connect">Connect</a>
-        <a href="#" class="editor-button" id="whatsapp-api-test">Test Connection</a>
-        <a href="#" class="editor-button" id="whatsapp-api-disconnect">Disconnect</a>
-      </div>
-      <div id="whatsapp-api-qr-panel" class="whatsapp-api-qr-panel" style="display:none">
-        <img id="whatsapp-api-qr-image" alt="WhatsApp QR code" />
-      </div>
-      <div id="whatsapp-api-session-summary" class="form-tips">
-        Deploy the config node, then use Connect to start the WhatsApp QR login flow.
-      </div>
+    <label><i class="fa fa-whatsapp"></i> Phone</label>
+    <div class="whatsapp-api-session">
+      <div class="whatsapp-api-state" role="status">Checking...</div>
+      <img class="whatsapp-api-qr" alt="QR code to link WhatsApp" style="display:none" />
+      <button type="button" class="red-ui-button whatsapp-api-link" style="display:none">Show a QR code</button>
+      <button type="button" class="red-ui-button whatsapp-api-unlink" style="display:none">Unlink</button>
     </div>
   </div>
 </script>
 
 <script type="text/html" data-help-name="whatsapp-api-config">
-  <p>Stores the runtime settings for the WhatsApp Web session used by the other nodes in this palette.</p>
-  <p>Save and deploy first, then use <b>Connect</b> in the editor to start the QR login flow against the deployed runtime.</p>
+  <p>A WhatsApp account, linked to Node-RED like WhatsApp Web.</p>
+  <ol>
+    <li>Add the account, press <b>Add</b>, then <b>Deploy</b>.</li>
+    <li>Open it again and scan the QR code: on the phone, <b>Settings &gt; Linked devices &gt; Link a device</b>.</li>
+  </ol>
+  <p>It only reads. It never sends messages or read receipts, and never shows you as online.</p>
+  <p><b>Keep read</b>: how many days messages are kept after you read them. Unread ones stay until you read them.</p>
+  <p>The link keys and the messages are in <code>whatsapp-sessions</code>, in the Node-RED user folder. Whoever has
+  that folder can read your WhatsApp: keep it private, also in backups.</p>
 </script>
 
+<script type="text/html" data-template-name="whatsapp-api-unread">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-limitPerChat"><i class="fa fa-list-ol"></i> Limit</label>
+    <input type="number" min="1" id="node-input-limitPerChat" style="width:80px" /> newest messages per chat
+  </div>
+  <div class="form-row">
+    <label for="node-input-chatKind"><i class="fa fa-comments"></i> Chats</label>
+    <select id="node-input-chatKind" style="width:70%">
+      <option value="all">Private and groups</option>
+      <option value="private">Private only</option>
+      <option value="group">Groups only</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-chatMode"><i class="fa fa-filter"></i> Use</label>
+    <select id="node-input-chatMode" style="width:70%">
+      <option value="all">All of them</option>
+      <option value="only">Only the ones ticked below</option>
+      <option value="except">All except the ones ticked below</option>
+    </select>
+  </div>
+  <div class="form-row whatsapp-api-picker">
+    <input type="text" class="whatsapp-api-search" placeholder="Search a chat" aria-label="Search a chat" />
+    <div class="whatsapp-api-list"></div>
+  </div>
+  <div class="form-row whatsapp-api-checks">
+    <label for="node-input-includeMuted"><input type="checkbox" id="node-input-includeMuted" /> Include muted chats</label>
+    <label for="node-input-includeArchived"><input type="checkbox" id="node-input-includeArchived" /> Include archived chats</label>
+    <label for="node-input-includeLocked"><input type="checkbox" id="node-input-includeLocked" /> Include locked chats</label>
+  </div>
+</script>
+
+<script type="text/html" data-help-name="whatsapp-api-unread">
+  <p>Gives the messages you have not read yet, grouped by chat. It does not mark them as read.</p>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">array</span></dt>
+    <dd>one item per chat, the most recent first; empty when everything is read. Each has <code>id</code>,
+    <code>name</code>, <code>type</code> (<code>private</code> or <code>group</code>), <code>unreadCount</code>,
+    <code>markedUnread</code>, <code>muted</code>, <code>archived</code>, <code>locked</code> and
+    <code>messages</code>, oldest first: <code>id</code>, <code>date</code>, <code>senderId</code>,
+    <code>senderName</code>, <code>type</code>, <code>text</code>.</dd>
+    <dt>whatsapp <span class="property-type">object</span></dt>
+    <dd><code>chatCount</code>, <code>unreadCount</code> and <code>connected</code>. When <code>connected</code> is
+    false, the messages are the last ones received.</dd>
+  </dl>
+  <h3>Details</h3>
+  <p>A chat you marked as unread by hand has <code>markedUnread</code>. If nothing else is unread there,
+  <code>unreadCount</code> is 0 and <code>messages</code> holds its last message.</p>
+  <p>Locked chats are the ones behind a code on the phone.</p>
+  <p>If the phone is not linked, the node gives an error that a <b>catch</b> node can handle.</p>
+</script>
+
+<script type="text/html" data-template-name="whatsapp-api-media">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account" />
+  </div>
+</script>
+<script type="text/html" data-help-name="whatsapp-api-media">
+  <p>Downloads the photo or the voice of a message.</p>
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object</span></dt>
+    <dd><code>chatId</code> and <code>id</code> of a message with type <code>image</code>, <code>voice</code> or <code>audio</code>, as given by the other nodes.</dd>
+  </dl>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">buffer</span></dt>
+    <dd>the file: usually a JPEG photo, or OGG Opus for a voice message.</dd>
+  </dl>
+  <h3>Details</h3>
+  <p>Gives an error if the file is no longer on WhatsApp, or if the message arrived before this package could download it.
+  Use a <b>catch</b> node to handle it.</p>
+</script>
 <script type="text/html" data-template-name="whatsapp-api-in">
   <div class="form-row">
     <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
@@ -50,315 +127,320 @@
     <input type="text" id="node-input-account" />
   </div>
   <div class="form-row">
-    <label for="node-input-includeRaw"><i class="fa fa-code"></i> Include Raw</label>
-    <input type="checkbox" id="node-input-includeRaw" style="width:auto" />
+    <label for="node-input-chatKind"><i class="fa fa-comments"></i> Chats</label>
+    <select id="node-input-chatKind" style="width:70%">
+      <option value="all">Private and groups</option>
+      <option value="private">Private only</option>
+      <option value="group">Groups only</option>
+    </select>
   </div>
   <div class="form-row">
-    <label for="node-input-unreadOnly"><i class="fa fa-envelope"></i> Unread Only</label>
-    <input type="checkbox" id="node-input-unreadOnly" style="width:auto" />
+    <label for="node-input-chatMode"><i class="fa fa-filter"></i> Use</label>
+    <select id="node-input-chatMode" style="width:70%">
+      <option value="all">All of them</option>
+      <option value="only">Only the ones ticked below</option>
+      <option value="except">All except the ones ticked below</option>
+    </select>
+  </div>
+  <div class="form-row whatsapp-api-picker">
+    <input type="text" class="whatsapp-api-search" placeholder="Search a chat" aria-label="Search a chat" />
+    <div class="whatsapp-api-list"></div>
+  </div>
+  <div class="form-row whatsapp-api-checks">
+    <label for="node-input-includeMuted"><input type="checkbox" id="node-input-includeMuted" /> Include muted chats</label>
+    <label for="node-input-includeArchived"><input type="checkbox" id="node-input-includeArchived" /> Include archived chats</label>
+    <label for="node-input-includeLocked"><input type="checkbox" id="node-input-includeLocked" /> Include locked chats</label>
   </div>
 </script>
 
 <script type="text/html" data-help-name="whatsapp-api-in">
-  <p>Emits normalized incoming WhatsApp messages from the configured session.</p>
-  <p><code>msg.payload</code> contains the message body. <code>msg.whatsapp</code> carries normalized WhatsApp metadata.</p>
-  <p>When <code>Unread Only</code> is enabled, the node replays only incoming messages that WhatsApp still marks unread in the local synced store.</p>
-</script>
-
-<script type="text/html" data-template-name="whatsapp-api-send">
-  <div class="form-row">
-    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-    <input type="text" id="node-input-name" />
-  </div>
-  <div class="form-row">
-    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
-    <input type="text" id="node-input-account" />
-  </div>
-  <div class="form-row">
-    <label for="node-input-peer"><i class="fa fa-comment"></i> Default Chat</label>
-    <input type="text" id="node-input-peer" placeholder="393331234567 or 393331234567@s.whatsapp.net" />
-  </div>
-</script>
-
-<script type="text/html" data-help-name="whatsapp-api-send">
-  <p>Sends a WhatsApp text or media message.</p>
-  <p>Use <code>msg.payload</code> for text, or provide a Buffer/path through <code>msg.payload</code> and <code>msg.whatsapp.mediaPath</code>.</p>
-</script>
-
-<script type="text/html" data-template-name="whatsapp-api-history">
-  <div class="form-row">
-    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-    <input type="text" id="node-input-name" />
-  </div>
-  <div class="form-row">
-    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
-    <input type="text" id="node-input-account" />
-  </div>
-  <div class="form-row">
-    <label for="node-input-peer"><i class="fa fa-comment"></i> Default Chat</label>
-    <input type="text" id="node-input-peer" placeholder="393331234567@s.whatsapp.net" />
-  </div>
-  <div class="form-row">
-    <label for="node-input-limit"><i class="fa fa-list-ol"></i> Limit</label>
-    <input type="number" id="node-input-limit" placeholder="10" />
-  </div>
-  <div class="form-row">
-    <label for="node-input-includeRaw"><i class="fa fa-code"></i> Include Raw</label>
-    <input type="checkbox" id="node-input-includeRaw" style="width:auto" />
-  </div>
-  <div class="form-row">
-    <label for="node-input-unreadOnly"><i class="fa fa-envelope"></i> Unread Only</label>
-    <input type="checkbox" id="node-input-unreadOnly" style="width:auto" />
-  </div>
-</script>
-
-<script type="text/html" data-help-name="whatsapp-api-history">
-  <p>Reads recent messages from the local WhatsApp message store maintained by the connected session.</p>
-  <p>The node outputs an array of normalized messages in <code>msg.payload</code>.</p>
-  <p>When <code>Unread Only</code> is enabled, the node returns the newest incoming messages that WhatsApp still marks as unread for that chat.</p>
+  <p>Gives each message as it arrives. Your own messages are left out.</p>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">string</span></dt>
+    <dd>the text. Photos, voice messages and the like are described in words.</dd>
+    <dt>topic <span class="property-type">string</span></dt>
+    <dd>the name of the chat.</dd>
+    <dt>whatsapp <span class="property-type">object</span></dt>
+    <dd><code>id</code>, <code>date</code>, <code>senderId</code>, <code>senderName</code>, <code>type</code>,
+    <code>text</code> and <code>chat</code>, with <code>id</code>, <code>name</code>, <code>type</code>,
+    <code>muted</code>, <code>archived</code> and <code>locked</code>.</dd>
+  </dl>
+  <h3>Details</h3>
+  <p>Messages that came while Node-RED was off arrive when it reconnects, even if you read them on the phone.</p>
 </script>
 
 <style>
-  .whatsapp-api-auth-panel .whatsapp-api-auth-body {
-    width: calc(100% - 110px);
-    margin-left: 110px;
-  }
-
-  .whatsapp-api-auth-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-  }
-
-  .whatsapp-api-qr-panel {
-    margin-top: 12px;
-  }
-
-  .whatsapp-api-qr-panel img {
-    background: #fff;
-    border: 1px solid #d3d7db;
-    border-radius: 8px;
-    display: block;
-    max-width: 240px;
-    padding: 8px;
-  }
+  .whatsapp-api-session { display: inline-block; vertical-align: top; width: 70%; }
+  .whatsapp-api-state { line-height: 1.5; margin: 6px 0 8px; }
+  .whatsapp-api-qr { background: #fff; display: block; height: 264px; margin-bottom: 8px; width: 264px; }
+  .form-row.whatsapp-api-picker { margin-left: 104px; }
+  .whatsapp-api-picker input.whatsapp-api-search { box-sizing: border-box; width: 100%; }
+  .whatsapp-api-list { border: 1px solid var(--red-ui-form-input-border-color, #ccc); border-radius: 4px; height: 200px; margin-top: 6px; overflow-y: auto; padding: 4px 8px; }
+  .form-row .whatsapp-api-list label, .form-row.whatsapp-api-checks label { display: block; margin: 2px 0; width: auto; }
+  .form-row.whatsapp-api-checks { margin-left: 104px; }
+  .form-row .whatsapp-api-list input[type=checkbox], .form-row.whatsapp-api-checks input[type=checkbox] { margin: 0 6px 0 0; vertical-align: middle; width: auto; }
+  .whatsapp-api-list .fa { opacity: 0.6; text-align: center; width: 18px; }
 </style>
 
 <script type="text/javascript">
   (function() {
-    function apiRequest(method, url, data) {
-      return $.ajax({
-        contentType: "application/json; charset=utf-8",
-        data: data ? JSON.stringify(data) : undefined,
-        dataType: "json",
-        type: method,
-        url: url
+    var STATES = {
+      "connected": "Linked and connected.",
+      "connecting": "Connecting...",
+      "logged-out": "The device was unlinked from the phone.",
+      "qr": "On the phone: Settings > Linked devices > Link a device, then scan this code.",
+      "qr-expired": "Not linked.",
+      "reconnecting": "Connection lost. It tries again by itself.",
+      "refused": "WhatsApp refused the connection, or another program uses this link. Restart the flows to try again, or link the phone again.",
+      "stopped": "Stopped. The Node-RED log says why."
+    };
+    var CAN_LINK = ["logged-out", "qr-expired", "refused", "stopped"];
+
+    function problem(xhr) {
+      if (xhr.status === 401 || xhr.status === 403) return "You do not have permission to manage this account.";
+      return (xhr.responseJSON && xhr.responseJSON.error) || "Node-RED does not answer.";
+    }
+
+    function url(id, action) {
+      return "whatsapp-api/" + encodeURIComponent(id) + "/" + action;
+    }
+
+    // --- Account: state, QR code, unlink ---
+
+    function watchSession(node) {
+      var timer = null;
+      var closed = false;
+      var state = $(".whatsapp-api-state");
+      var image = $(".whatsapp-api-qr");
+      var link = $(".whatsapp-api-link");
+      var unlink = $(".whatsapp-api-unlink");
+
+      function show(text, session) {
+        state.text(text);
+        image.toggle(!!(session && session.qr));
+        if (session && session.qr && image.attr("src") !== session.qr) image.attr("src", session.qr);
+        link.toggle(!!session && CAN_LINK.indexOf(session.state) >= 0);
+        unlink.toggle(!!session && session.state === "connected");
+      }
+
+      function refresh() {
+        clearTimeout(timer);
+        $.getJSON(url(node.id, "session")).done(function(session) {
+          if (closed) return;
+          show(STATES[session.state] + (session.detail && session.state !== "connected" ? " (" + session.detail + ")" : ""), session);
+        }).fail(function(xhr) {
+          if (closed) return;
+          show(xhr.status === 404 ? "Press Add or Update, then Deploy. Open this account again to scan the QR code." : problem(xhr));
+        }).always(function() {
+          clearTimeout(timer);
+          if (!closed) timer = setTimeout(refresh, 2000);
+        });
+      }
+
+      function act(button, action) {
+        button.prop("disabled", true);
+        $.post(url(node.id, action)).fail(function(xhr) {
+          RED.notify(problem(xhr), "error");
+        }).always(function() {
+          button.prop("disabled", false);
+          if (!closed) refresh();
+        });
+      }
+
+      link.on("click", function() { act(link, "link"); });
+      unlink.on("click", function() {
+        var question = RED.notify("Unlink WhatsApp from Node-RED? To use it again you will have to scan a new QR code.", {
+          buttons: [
+            { text: "Cancel", click: function() { question.close(); } },
+            { text: "Unlink", class: "primary", click: function() { question.close(); act(unlink, "unlink"); } }
+          ],
+          fixed: true,
+          modal: true,
+          type: "warning"
+        });
       });
+      refresh();
+
+      return function() {
+        closed = true;
+        clearTimeout(timer);
+      };
     }
 
-    function showError(xhr) {
-      var message = xhr && xhr.responseJSON && xhr.responseJSON.error ? xhr.responseJSON.error : "WhatsApp request failed.";
-      RED.notify(message, "error");
+    function stopWatching() {
+      if (this._stopWatching) this._stopWatching();
+      delete this._stopWatching;
     }
 
-    function updateAuthUi(status, hasNodeId) {
-      var state = status && status.state ? status.state : "disconnected";
-      var label = status && status.label ? status.label : "Disconnected";
-      var qrDataUrl = status && status.qrDataUrl ? status.qrDataUrl : null;
+    // --- Nodes: choice of the chats ---
 
-      $("#whatsapp-api-auth-status").text(label);
+    function prepareChats(node) {
+      var chosen = {};
+      var known = [];
+      var message = "";
+      var list = $(".whatsapp-api-list");
+      var search = $(".whatsapp-api-search");
+      var account = $("#node-input-account");
+      var mode = $("#node-input-chatMode");
+      var kind = $("#node-input-chatKind");
+      (node.chats || []).forEach(function(chat) { chosen[chat.id] = chat.name; });
+      // Nodes imported without these settings
+      if (!mode.val()) mode.val("all");
+      if (!kind.val()) kind.val("all");
 
-      if (qrDataUrl && state === "awaiting_qr") {
-        $("#whatsapp-api-qr-image").attr("src", qrDataUrl);
-        $("#whatsapp-api-qr-panel").show();
-        $("#whatsapp-api-session-summary").text("Scan the QR code with WhatsApp on your phone to finish linking this runtime session.");
-        return;
+      function draw() {
+        var text = search.val().trim().toLowerCase();
+        var listed = {};
+        known.forEach(function(chat) { listed[chat.id] = true; });
+        // Ticked chats stay visible even when the account does not know them any more
+        var missing = Object.keys(chosen).filter(function(id) { return !listed[id]; })
+          .map(function(id) { return { id: id, name: chosen[id], type: /@g\.us$/.test(id) ? "group" : "private" }; });
+        var all = missing.concat(known);
+        var rows = all.filter(function(chat) {
+          return (kind.val() === "all" || kind.val() === chat.type || chosen[chat.id] !== undefined) && chat.name.toLowerCase().indexOf(text) >= 0;
+        });
+        list.empty();
+        if (message || !rows.length) $("<div>").text(message || "No chats found.").appendTo(list);
+        rows.forEach(function(chat) {
+          var row = $("<label>").appendTo(list);
+          $("<input type='checkbox'>").prop("checked", chosen[chat.id] !== undefined).on("change", function() {
+            if (this.checked) chosen[chat.id] = chat.name;
+            else delete chosen[chat.id];
+          }).appendTo(row);
+          $("<i>").addClass(chat.type === "group" ? "fa fa-users" : "fa fa-user").appendTo(row);
+          $("<span>").text(" " + chat.name).appendTo(row);
+        });
       }
 
-      $("#whatsapp-api-qr-image").attr("src", "");
-      $("#whatsapp-api-qr-panel").hide();
-
-      if (!hasNodeId) {
-        $("#whatsapp-api-session-summary").text("Deploy the config node before starting the WhatsApp QR login flow.");
-      } else if (state === "connected") {
-        $("#whatsapp-api-session-summary").text("WhatsApp is connected. The runtime will reuse the stored auth state after restart.");
-      } else if (state === "connecting") {
-        $("#whatsapp-api-session-summary").text("Starting the WhatsApp session.");
-      } else if (state === "disconnected") {
-        $("#whatsapp-api-session-summary").text("Use Connect to start a fresh WhatsApp QR login flow.");
-      } else if (state === "error") {
-        $("#whatsapp-api-session-summary").text("The WhatsApp session hit an error. You can try Test Connection or Connect again.");
-      }
-    }
-
-    function registerSimpleNode(type, options) {
-      RED.nodes.registerType(type, $.extend(true, {
-        align: "right",
-        category: "whatsapp-api",
-        color: "#c8f2cf",
-        defaults: {
-          account: { required: true, type: "whatsapp-api-config" },
-          name: { value: "" }
+      function load() {
+        var id = account.val();
+        known = [];
+        message = "Loading...";
+        draw();
+        if (!id || id === "_ADD_") {
+          message = "Choose an account first.";
+          return draw();
         }
-      }, options));
+        $.getJSON(url(id, "chats")).done(function(chats) {
+          if (account.val() !== id) return;
+          // The ticked ones first
+          known = chats.filter(function(chat) { return chosen[chat.id] !== undefined; })
+            .concat(chats.filter(function(chat) { return chosen[chat.id] === undefined; }));
+          message = chats.length ? "" : "No chats yet. Link the phone in the account first.";
+        }).fail(function(xhr) {
+          if (account.val() === id) message = xhr.status === 404 ? "Deploy the account and link the phone to see its chats." : problem(xhr);
+        }).always(function() {
+          if (account.val() === id) draw();
+        });
+      }
+
+      search.on("input", draw);
+      kind.on("change", draw);
+      mode.on("change", function() { $(".whatsapp-api-picker").toggle(mode.val() !== "all"); }).trigger("change");
+      account.on("change", load);
+      load();
+      node._chosenChats = chosen;
     }
+
+    function saveChats() {
+      var chosen = this._chosenChats;
+      this.chats = Object.keys(chosen).map(function(id) { return { id: id, name: chosen[id] }; });
+      delete this._chosenChats;
+    }
+
+    function forgetChats() {
+      delete this._chosenChats;
+    }
+
+    // The Node-RED library only finds nodes registered with a literal name and object
 
     RED.nodes.registerType("whatsapp-api-config", {
       category: "config",
       defaults: {
-        dataDir: { value: "" },
         name: { value: "" },
-        reconnectMaxMs: { value: 30000, validate: RED.validators.number() },
-        reconnectMinMs: { value: 2000, validate: RED.validators.number() }
+        retentionDays: { value: 7, required: true, validate: RED.validators.number() }
       },
       label: function() {
-        return this.name || "whatsapp-api";
+        return this.name || "WhatsApp";
       },
       oneditprepare: function() {
-        var node = this;
-        var pollingHandle = null;
-
-        function stopPolling() {
-          if (pollingHandle) {
-            clearInterval(pollingHandle);
-            pollingHandle = null;
-          }
-        }
-
-        function pollRuntimeStatus() {
-          if (!node.id) {
-            updateAuthUi({ label: "Disconnected", state: "disconnected" }, false);
-            return;
-          }
-
-          apiRequest("GET", "whatsapp-api/config/" + encodeURIComponent(node.id) + "/status")
-            .done(function(response) {
-              updateAuthUi(response.status, true);
-            })
-            .fail(function(xhr) {
-              if (xhr && xhr.status !== 404) {
-                showError(xhr);
-              }
-            });
-        }
-
-        function startPolling() {
-          stopPolling();
-          pollingHandle = setInterval(pollRuntimeStatus, 1500);
-        }
-
-        $("#whatsapp-api-connect").on("click", function(event) {
-          event.preventDefault();
-
-          if (!node.id) {
-            RED.notify("Deploy the config node before connecting WhatsApp.", "warning");
-            return;
-          }
-
-          apiRequest("POST", "whatsapp-api/config/" + encodeURIComponent(node.id) + "/connect")
-            .done(function(response) {
-              updateAuthUi(response.status, true);
-              startPolling();
-            })
-            .fail(showError);
-        });
-
-        $("#whatsapp-api-test").on("click", function(event) {
-          event.preventDefault();
-
-          if (!node.id) {
-            RED.notify("Deploy the config node before testing the WhatsApp session.", "warning");
-            return;
-          }
-
-          apiRequest("POST", "whatsapp-api/config/" + encodeURIComponent(node.id) + "/test")
-            .done(function(response) {
-              updateAuthUi(response.status, true);
-            })
-            .fail(showError);
-        });
-
-        $("#whatsapp-api-disconnect").on("click", function(event) {
-          event.preventDefault();
-
-          if (!node.id) {
-            updateAuthUi({ label: "Disconnected", state: "disconnected" }, false);
-            return;
-          }
-
-          apiRequest("POST", "whatsapp-api/config/" + encodeURIComponent(node.id) + "/disconnect")
-            .done(function(response) {
-              updateAuthUi(response.status, true);
-            })
-            .fail(showError);
-        });
-
-        updateAuthUi({ label: "Disconnected", state: "disconnected" }, Boolean(node.id));
-        pollRuntimeStatus();
-        startPolling();
-
-        this._whatsappApiCleanup = function() {
-          stopPolling();
-        };
+        this._stopWatching = watchSession(this);
       },
-      oneditsave: function() {
-        if (this._whatsappApiCleanup) {
-          this._whatsappApiCleanup();
-          this._whatsappApiCleanup = null;
-        }
-      },
-      oneditcancel: function() {
-        if (this._whatsappApiCleanup) {
-          this._whatsappApiCleanup();
-          this._whatsappApiCleanup = null;
-        }
-      }
+      oneditcancel: stopWatching,
+      oneditdelete: stopWatching,
+      oneditsave: stopWatching
     });
 
-    registerSimpleNode("whatsapp-api-in", {
+    RED.nodes.registerType("whatsapp-api-unread", {
+      category: "whatsapp-api",
+      color: "#B7E4C7",
       defaults: {
         account: { required: true, type: "whatsapp-api-config" },
-        includeRaw: { value: false },
-        name: { value: "" },
-        unreadOnly: { value: false }
+        chatKind: { value: "all" },
+        chatMode: { value: "all" },
+        chats: { value: [] },
+        includeArchived: { value: false },
+        includeLocked: { value: false },
+        includeMuted: { value: true },
+        limitPerChat: { value: 100, required: true, validate: RED.validators.number() },
+        name: { value: "" }
       },
-      icon: "font-awesome/fa-inbox",
+      icon: "font-awesome/fa-envelope",
+      inputs: 1,
+      label: function() {
+        return this.name || "whatsapp unread";
+      },
+      oneditcancel: forgetChats,
+      oneditprepare: function() {
+        prepareChats(this);
+      },
+      oneditsave: saveChats,
+      outputs: 1,
+      paletteLabel: "whatsapp unread"
+    });
+
+    RED.nodes.registerType("whatsapp-api-in", {
+      category: "whatsapp-api",
+      color: "#B7E4C7",
+      defaults: {
+        account: { required: true, type: "whatsapp-api-config" },
+        chatKind: { value: "all" },
+        chatMode: { value: "all" },
+        chats: { value: [] },
+        includeArchived: { value: false },
+        includeLocked: { value: false },
+        includeMuted: { value: true },
+        name: { value: "" }
+      },
+      icon: "font-awesome/fa-comment",
       inputs: 0,
       label: function() {
-        return this.name || "whatsapp-api in";
+        return this.name || "whatsapp in";
       },
-      outputs: 1
+      oneditcancel: forgetChats,
+      oneditprepare: function() {
+        prepareChats(this);
+      },
+      oneditsave: saveChats,
+      outputs: 1,
+      paletteLabel: "whatsapp in"
     });
 
-    registerSimpleNode("whatsapp-api-send", {
+    RED.nodes.registerType("whatsapp-api-media", {
+      category: "whatsapp-api",
+      color: "#B7E4C7",
       defaults: {
         account: { required: true, type: "whatsapp-api-config" },
-        name: { value: "" },
-        peer: { value: "" }
+        name: { value: "" }
       },
-      icon: "font-awesome/fa-paper-plane",
+      icon: "font-awesome/fa-download",
       inputs: 1,
       label: function() {
-        return this.name || "whatsapp-api send";
+        return this.name || "whatsapp media";
       },
-      outputs: 1
-    });
-
-    registerSimpleNode("whatsapp-api-history", {
-      defaults: {
-        account: { required: true, type: "whatsapp-api-config" },
-        includeRaw: { value: false },
-        limit: { value: 10, validate: RED.validators.number() },
-        name: { value: "" },
-        peer: { value: "" },
-        unreadOnly: { value: false }
-      },
-      icon: "font-awesome/fa-history",
-      inputs: 1,
-      label: function() {
-        return this.name || "whatsapp-api history";
-      },
-      outputs: 1
+      outputs: 1,
+      paletteLabel: "whatsapp media"
     });
   })();
 </script>

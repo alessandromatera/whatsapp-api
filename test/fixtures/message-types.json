@@ -1,0 +1,483 @@
+{
+ "note": "One message of every content type found in the history.",
+ "me": {
+  "id": "3900000000001:57@s.whatsapp.net",
+  "lid": "10000000000001:57@lid",
+  "name": "Person 1"
+ },
+ "messages": [
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": false,
+    "id": "MSG00001",
+    "participant": "10000000000010@lid"
+   },
+   "messageTimestamp": 1767223679,
+   "participant": "10000000000010@lid",
+   "message": {
+    "conversation": "text 1",
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": false,
+    "id": "MSG00009",
+    "participant": "10000000000006@lid"
+   },
+   "messageTimestamp": 1767217603,
+   "participant": "10000000000006@lid",
+   "status": 4,
+   "message": {
+    "audioMessage": {
+     "seconds": 20,
+     "ptt": true
+    },
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": false,
+    "id": "MSG00010",
+    "participant": "10000000000006@lid"
+   },
+   "messageTimestamp": 1767217510,
+   "participant": "10000000000006@lid",
+   "message": {
+    "extendedTextMessage": {
+     "text": "text 9",
+     "contextInfo": {
+      "stanzaId": "MSG00011",
+      "participant": "10000000000010@lid"
+     }
+    },
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000002@g.us",
+    "fromMe": false,
+    "id": "MSG00022",
+    "participant": "10000000000012@lid"
+   },
+   "messageTimestamp": 1767218809,
+   "participant": "10000000000012@lid",
+   "messageStubType": 177
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000004@g.us",
+    "fromMe": false,
+    "id": "MSG00064",
+    "participant": "10000000000003@lid"
+   },
+   "messageTimestamp": 1767087332,
+   "participant": "10000000000003@lid",
+   "message": {
+    "videoMessage": {
+     "mimetype": "video/mp4"
+    },
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000004@g.us",
+    "fromMe": false,
+    "id": "MSG00075",
+    "participant": "10000000000018@lid"
+   },
+   "messageTimestamp": 1766973873,
+   "participant": "10000000000018@lid",
+   "message": {
+    "messageContextInfo": {},
+    "associatedChildMessage": {
+     "message": {
+      "imageMessage": {
+       "mimetype": "image/jpeg"
+      }
+     }
+    }
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000004@g.us",
+    "fromMe": false,
+    "id": "MSG00076",
+    "participant": "10000000000018@lid"
+   },
+   "messageTimestamp": 1766973872,
+   "participant": "10000000000018@lid",
+   "message": {
+    "imageMessage": {
+     "mimetype": "image/jpeg"
+    },
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000005@g.us",
+    "fromMe": false,
+    "id": "MSG00077",
+    "participant": "10000000000020@lid"
+   },
+   "messageTimestamp": 1767162425,
+   "participant": "10000000000020@lid",
+   "message": {
+    "stickerMessage": {},
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000009@g.us",
+    "fromMe": false,
+    "id": "MSG00399",
+    "participant": "10000000000003@lid"
+   },
+   "messageTimestamp": 1767146982,
+   "participant": "10000000000003@lid",
+   "message": {
+    "protocolMessage": {
+     "type": 14,
+     "key": {
+      "remoteJid": "120000000000000009@g.us",
+      "fromMe": false,
+      "id": "MSG00400",
+      "participant": "10000000000003@lid"
+     }
+    },
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000018@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00120"
+   },
+   "messageTimestamp": 1766119498,
+   "message": {
+    "documentMessage": {
+     "mimetype": "application/pdf",
+     "fileName": "file.pdf"
+    },
+    "messageContextInfo": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000010@g.us",
+    "fromMe": false,
+    "id": "MSG00401",
+    "participant": "10000000000004@lid"
+   },
+   "messageTimestamp": 1766710073,
+   "participant": "10000000000004@lid",
+   "message": {
+    "messageContextInfo": {},
+    "albumMessage": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000006@g.us",
+    "fromMe": true,
+    "id": "MSG00402"
+   },
+   "messageTimestamp": 1766973402,
+   "status": 3,
+   "messageStubType": 1
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000021@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00403"
+   },
+   "messageTimestamp": 1722569502,
+   "messageStubType": 38
+  },
+  {
+   "key": {
+    "remoteJid": "10000000000013@lid",
+    "fromMe": false,
+    "id": "MSG00148"
+   },
+   "messageTimestamp": 1740708404,
+   "messageStubType": 39
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000022@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00404"
+   },
+   "messageTimestamp": 1766008105,
+   "message": {
+    "templateMessage": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "10000000000039@lid",
+    "fromMe": false,
+    "id": "MSG00405"
+   },
+   "messageTimestamp": 1764144020,
+   "message": {
+    "placeholderMessage": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000023@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00406"
+   },
+   "messageTimestamp": 1764101820,
+   "status": 3,
+   "message": {
+    "interactiveMessage": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000024@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00407"
+   },
+   "messageTimestamp": 1761705243,
+   "messageStubType": 193
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000025@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00408"
+   },
+   "messageTimestamp": 1717676188,
+   "messageStubType": 42
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000011@g.us",
+    "fromMe": false,
+    "id": "MSG00409",
+    "participant": "10000000000040@lid"
+   },
+   "messageTimestamp": 1752917716,
+   "participant": "10000000000040@lid",
+   "messageStubType": 32
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000026@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00410"
+   },
+   "messageTimestamp": 1676493079,
+   "messageStubType": 128
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000012@g.us",
+    "fromMe": false,
+    "id": "MSG00411",
+    "participant": "3900000000003@s.whatsapp.net"
+   },
+   "messageTimestamp": 1641702708,
+   "participant": "3900000000001@s.whatsapp.net",
+   "messageStubType": 28
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000013@g.us",
+    "fromMe": false,
+    "id": "MSG00412",
+    "participant": "3900000000001@s.whatsapp.net"
+   },
+   "messageTimestamp": 1755130696,
+   "participant": "3900000000001@s.whatsapp.net",
+   "messageStubType": 29
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000027@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00413"
+   },
+   "messageTimestamp": 1605668736,
+   "messageStubType": 73
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": false,
+    "id": "MSG00414",
+    "participant": "3900000000001@s.whatsapp.net"
+   },
+   "messageTimestamp": 1766208368,
+   "participant": "3900000000001@s.whatsapp.net",
+   "messageStubType": 22
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": false,
+    "id": "MSG00415",
+    "participant": "3900000000001@s.whatsapp.net"
+   },
+   "messageTimestamp": 1765090721,
+   "participant": "3900000000001@s.whatsapp.net",
+   "messageStubType": 24
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": false,
+    "id": "MSG00416"
+   },
+   "messageTimestamp": 1764748861,
+   "messageStubType": 225
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000004@g.us",
+    "fromMe": false,
+    "id": "MSG00417",
+    "participant": "10000000000018@lid"
+   },
+   "messageTimestamp": 1765087138,
+   "participant": "10000000000018@lid",
+   "status": 5,
+   "message": {
+    "messageContextInfo": {},
+    "ptvMessage": {
+     "mimetype": "video/mp4"
+    }
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000005@g.us",
+    "fromMe": false,
+    "id": "MSG00418",
+    "participant": "10000000000030@lid"
+   },
+   "messageTimestamp": 1766634126,
+   "participant": "10000000000030@lid",
+   "message": {
+    "messageContextInfo": {},
+    "pollCreationMessageV3": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000014@g.us",
+    "fromMe": false,
+    "id": "MSG00419",
+    "participant": "3900000000001@s.whatsapp.net"
+   },
+   "messageTimestamp": 1764707621,
+   "participant": "10000000000041@lid",
+   "messageStubType": 27
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000015@g.us",
+    "fromMe": false,
+    "id": "MSG00420",
+    "participant": "10000000000004@lid"
+   },
+   "messageTimestamp": 1762409187,
+   "participant": "10000000000004@lid",
+   "messageStubType": 20
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000016@g.us",
+    "fromMe": false,
+    "id": "MSG00421",
+    "participant": "10000000000042@lid"
+   },
+   "messageTimestamp": 1764896980,
+   "participant": "10000000000042@lid",
+   "message": {
+    "messageHistoryNotice": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": false,
+    "id": "MSG00422",
+    "participant": "10000000000002@lid"
+   },
+   "messageTimestamp": 1763714115,
+   "participant": "10000000000002@lid"
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000028@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00423"
+   },
+   "messageTimestamp": 1762492340,
+   "messageStubType": 192
+  },
+  {
+   "key": {
+    "remoteJid": "120000000000000001@g.us",
+    "fromMe": true,
+    "id": "MSG00424"
+   },
+   "messageTimestamp": 1761988420,
+   "status": 4,
+   "message": {
+    "messageContextInfo": {},
+    "pollCreationMessageV6": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000029@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00425"
+   },
+   "messageTimestamp": 1762159372,
+   "message": {
+    "buttonsMessage": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000029@s.whatsapp.net",
+    "fromMe": true,
+    "id": "MSG00426"
+   },
+   "messageTimestamp": 1762155428,
+   "status": 3,
+   "message": {
+    "messageContextInfo": {},
+    "buttonsResponseMessage": {}
+   }
+  },
+  {
+   "key": {
+    "remoteJid": "3900000000030@s.whatsapp.net",
+    "fromMe": false,
+    "id": "MSG00427"
+   },
+   "messageTimestamp": 1760445321,
+   "messageStubType": 75
+  }
+ ]
+}

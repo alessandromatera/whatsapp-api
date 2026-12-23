@@ -1,0 +1,122 @@
+{
+ "note": "Reconnect: the read receipt arrives first, then a message from another group with type append.",
+ "me": {
+  "id": "3900000000001:57@s.whatsapp.net",
+  "lid": "10000000000001:57@lid",
+  "name": "Person 1"
+ },
+ "batches": [
+  {
+   "at": 1767225808647,
+   "events": {
+    "connection.update": {
+     "connection": "close"
+    }
+   }
+  },
+  {
+   "at": 1767225819236,
+   "events": {
+    "connection.update": {
+     "connection": "connecting",
+     "receivedPendingNotifications": false
+    }
+   }
+  },
+  {
+   "at": 1767225820272,
+   "events": {
+    "message-receipt.update": [
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00391",
+       "participant": "10000000000001@lid"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767225811
+      }
+     },
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00392",
+       "participant": "10000000000001@lid"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767225811
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767225820272,
+   "events": {
+    "connection.update": {
+     "receivedPendingNotifications": true
+    }
+   }
+  },
+  {
+   "at": 1767225820377,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000006@g.us",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767225813
+     }
+    ],
+    "messages.upsert": {
+     "type": "append",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000006@g.us",
+        "fromMe": false,
+        "id": "MSG00393",
+        "participant": "10000000000037@lid",
+        "participantAlt": "3900000000020@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767225813,
+       "pushName": "Person 53",
+       "message": {
+        "conversation": "text 257",
+        "senderKeyDistributionMessage": {},
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000037@lid",
+      "notify": "Person 53"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767225820386,
+   "events": {
+    "connection.update": {
+     "isOnline": false
+    }
+   }
+  },
+  {
+   "at": 1767225820386,
+   "events": {
+    "connection.update": {
+     "connection": "open"
+    }
+   }
+  }
+ ]
+}

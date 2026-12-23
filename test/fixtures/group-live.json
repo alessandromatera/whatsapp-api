@@ -1,0 +1,422 @@
+{
+ "note": "Three new group messages, one read on the phone covering all three, own reply, read again, a reaction.",
+ "me": {
+  "id": "3900000000001:57@s.whatsapp.net",
+  "lid": "10000000000001:57@lid",
+  "name": "Person 1"
+ },
+ "batches": [
+  {
+   "at": 1767225983418,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000001@g.us",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767225983
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": false,
+        "id": "MSG00378",
+        "participant": "10000000000006@lid",
+        "participantAlt": "3900000000006@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767225983,
+       "pushName": "Person 24",
+       "message": {
+        "extendedTextMessage": {
+         "text": "text 249",
+         "contextInfo": {
+          "stanzaId": "MSG00379",
+          "participant": "10000000000001@lid"
+         }
+        },
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000006@lid",
+      "notify": "Person 24"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226015215,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000001@g.us",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767226015
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": false,
+        "id": "MSG00380",
+        "participant": "10000000000006@lid",
+        "participantAlt": "3900000000006@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226015,
+       "pushName": "Person 24",
+       "message": {
+        "conversation": "text 250",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000006@lid",
+      "notify": "Person 24"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226022279,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000001@g.us",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767226022
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": false,
+        "id": "MSG00381",
+        "participant": "10000000000006@lid",
+        "participantAlt": "3900000000006@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226022,
+       "pushName": "Person 24",
+       "message": {
+        "conversation": "text 251",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000006@lid",
+      "notify": "Person 24"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226023705,
+   "events": {
+    "message-receipt.update": [
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00378",
+       "participant": "10000000000001@lid"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767226023
+      }
+     },
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00380",
+       "participant": "10000000000001@lid"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767226023
+      }
+     },
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00381",
+       "participant": "10000000000001@lid"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767226023
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226036790,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000001@g.us",
+      "conversationTimestamp": 1767226036
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": true,
+        "id": "MSG00382",
+        "participant": "10000000000001@lid",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226036,
+       "pushName": "Person 1",
+       "status": 2,
+       "message": {
+        "extendedTextMessage": {
+         "text": "text 252",
+         "contextInfo": {
+          "stanzaId": "MSG00378",
+          "participant": "10000000000006@lid"
+         }
+        },
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 1767226041148,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000001@g.us",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767226041
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": false,
+        "id": "MSG00383",
+        "participant": "10000000000006@lid",
+        "participantAlt": "3900000000006@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226041,
+       "pushName": "Person 24",
+       "message": {
+        "conversation": "text 253",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000006@lid",
+      "notify": "Person 24"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226041218,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000001@g.us",
+      "conversationTimestamp": 1767226041
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": true,
+        "id": "MSG00384",
+        "participant": "10000000000001@lid",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226041,
+       "pushName": "Person 1",
+       "status": 2,
+       "message": {
+        "conversation": "text 254",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 1767226041357,
+   "events": {
+    "message-receipt.update": [
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00383",
+       "participant": "10000000000001@lid"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767226041
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226051609,
+   "events": {
+    "chats.update": [
+     {
+      "id": "120000000000000001@g.us",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767226051
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": false,
+        "id": "MSG00385",
+        "participant": "10000000000006@lid",
+        "participantAlt": "3900000000006@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226051,
+       "pushName": "Person 24",
+       "message": {
+        "conversation": "text 255",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000006@lid",
+      "notify": "Person 24"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226051938,
+   "events": {
+    "message-receipt.update": [
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00385",
+       "participant": "10000000000001@lid"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767226051
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226200672,
+   "events": {
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": false,
+        "id": "MSG00386",
+        "participant": "10000000000006@lid",
+        "participantAlt": "3900000000006@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226200,
+       "pushName": "Person 24",
+       "message": {
+        "reactionMessage": {
+         "key": {
+          "remoteJid": "120000000000000001@g.us",
+          "fromMe": false,
+          "id": "MSG00387",
+          "participant": "10000000000010@lid"
+         },
+         "text": "👍"
+        }
+       }
+      }
+     ]
+    },
+    "messages.reaction": [
+     {
+      "key": {
+       "remoteJid": "120000000000000001@g.us",
+       "fromMe": false,
+       "id": "MSG00387",
+       "participant": "10000000000010@lid"
+      },
+      "reaction": {
+       "key": {
+        "remoteJid": "120000000000000001@g.us",
+        "fromMe": false,
+        "id": "MSG00386",
+        "participant": "10000000000006@lid",
+        "participantAlt": "3900000000006@s.whatsapp.net",
+        "addressingMode": "lid"
+       },
+       "text": "👍"
+      }
+     }
+    ],
+    "contacts.update": [
+     {
+      "id": "10000000000006@lid",
+      "notify": "Person 24"
+     }
+    ]
+   }
+  }
+ ]
+}

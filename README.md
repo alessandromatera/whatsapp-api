@@ -1,267 +1,89 @@
-# node-red-contrib-whatsapp-api
+# WhatsApp nodes for Node-RED
 
-Node-RED nodes for driving a WhatsApp Web session with [Baileys](https://github.com/WhiskeySockets/Baileys).
+Node-RED nodes that read the **unread** messages of your WhatsApp chats, private and groups. They link to your account as a device, like WhatsApp Web, through [Baileys](https://github.com/WhiskeySockets/Baileys).
 
-## What it includes
+The nodes only read. They never send messages and never mark a chat as read.
 
-- `whatsapp-api-config`: stores reconnect settings and the local runtime data directory
-- `whatsapp-api-in`: emits normalized incoming WhatsApp messages
-- `whatsapp-api-send`: sends text or media to a chat
-- `whatsapp-api-history`: reads recent messages from the local persisted store
+> Baileys is not an official WhatsApp API. Using it may be against WhatsApp's terms, and an account can be limited or banned.
 
-## Runtime requirements
+## Nodes
 
-- Node.js 20+
-- Node-RED 4+
-- A phone that can scan the WhatsApp Web QR code
+| Node | What it does |
+|---|---|
+| **whatsapp unread** | On any input, returns the chats with unread messages |
+| **whatsapp in** | Sends one message for each new message received |
+| **whatsapp media** | Downloads a photo or a voice message as a Buffer |
+| **account** (configuration) | The link to your phone, shared by the other nodes |
 
-## Install locally
+*whatsapp unread* and *whatsapp in* can be limited to private chats or groups, and to a list of chats to use or to leave out. Archived and locked chats are left out unless you include them.
+
+## Requirements
+
+- Node.js 22.13 or newer
+- Node-RED 4 or newer
+
+## Install
 
 ```bash
 npm install
+npm test
 npm run build
+npm pack
 cd ~/.node-red
-npm install /absolute/path/to/node-red-contrib-whatsapp-api-0.1.0.tgz
+npm install /path/to/alessandromatera-node-red-whatsapp-api-0.3.0.tgz
 ```
 
-Then restart Node-RED and add the `whatsapp-api` nodes from the palette.
+Then restart Node-RED.
 
-The packed module ships as a bundled runtime, so target installs do not need to rebuild or reshuffle the Baileys dependency tree on the Node-RED host.
+## Link your phone
 
-## Install from npm
+1. Add a WhatsApp node, create its account and deploy.
+2. Open the account again and click **Show a QR code** if there is none.
+3. On the phone: WhatsApp > Settings > Linked devices > Link a device.
 
-After the package has been published:
+The link survives restarts. After linking, wait a minute or two for the chats to arrive.
 
-```bash
-cd ~/.node-red
-npm install node-red-contrib-whatsapp-api
-```
+## Output
 
-## Login flow
-
-This palette uses a deploy-first QR flow.
-
-1. Add a `whatsapp-api-config` node and deploy the flow.
-2. Open the config node again in the editor.
-3. Click `Connect`.
-4. Scan the QR code with WhatsApp on your phone.
-5. Wait for the status to show `Connected`.
-
-The runtime keeps its auth state on disk and now attempts to reuse it automatically after every Node-RED restart. Use `Disconnect` to clear the stored session and force a fresh QR login.
-
-## Local message history
-
-`whatsapp-api-history` reads from a local JSON store that is updated by the connected runtime. It returns messages the session has already synced or seen. It is not a server-side fetch of arbitrary WhatsApp chat history.
-
-The history node can also return only the newest incoming messages that the linked WhatsApp account still has unread for the selected chat.
-
-## Example Node-RED flow
-
-Import this JSON from the Node-RED editor (`Menu -> Import -> Clipboard`) to get a starter flow with:
-
-- one `whatsapp-api-config` node
-- one `whatsapp-api-send` example
-- one `whatsapp-api-in` listener
-- one `whatsapp-api-history` example
-
-Replace the sample peer with a real WhatsApp JID such as `393331234567@s.whatsapp.net`.
+**whatsapp unread** sets `msg.payload` to a list of chats:
 
 ```json
 [
   {
-    "id": "a1f4d7c2e9b00101",
-    "type": "tab",
-    "label": "WhatsApp Example",
-    "disabled": false,
-    "info": ""
-  },
-  {
-    "id": "b2f4d7c2e9b00102",
-    "type": "whatsapp-api-config",
-    "name": "My WhatsApp",
-    "reconnectMinMs": "2000",
-    "reconnectMaxMs": "30000",
-    "dataDir": ""
-  },
-  {
-    "id": "c3f4d7c2e9b00103",
-    "type": "inject",
-    "z": "a1f4d7c2e9b00101",
-    "name": "Send test message",
-    "props": [
+    "id": "120000000000000001@g.us",
+    "name": "Friends",
+    "type": "group",
+    "archived": false,
+    "locked": false,
+    "muted": false,
+    "markedUnread": false,
+    "unreadCount": 1,
+    "messages": [
       {
-        "p": "payload"
+        "id": "3EB0A1",
+        "date": "2026-12-23T11:00:00.000Z",
+        "senderId": "10000000000001@lid",
+        "senderName": "Anna",
+        "type": "text",
+        "text": "Dinner at eight?"
       }
-    ],
-    "payload": "hello from Node-RED",
-    "payloadType": "str",
-    "x": 170,
-    "y": 100,
-    "wires": [
-      [
-        "d4f4d7c2e9b00104"
-      ]
     ]
-  },
-  {
-    "id": "d4f4d7c2e9b00104",
-    "type": "whatsapp-api-send",
-    "z": "a1f4d7c2e9b00101",
-    "name": "Send WhatsApp",
-    "account": "b2f4d7c2e9b00102",
-    "peer": "393331234567@s.whatsapp.net",
-    "x": 450,
-    "y": 100,
-    "wires": [
-      [
-        "e5f4d7c2e9b00105"
-      ]
-    ]
-  },
-  {
-    "id": "e5f4d7c2e9b00105",
-    "type": "debug",
-    "z": "a1f4d7c2e9b00101",
-    "name": "Send result",
-    "active": true,
-    "tosidebar": true,
-    "complete": "true",
-    "targetType": "full",
-    "x": 720,
-    "y": 100,
-    "wires": []
-  },
-  {
-    "id": "f6f4d7c2e9b00106",
-    "type": "whatsapp-api-in",
-    "z": "a1f4d7c2e9b00101",
-    "name": "Incoming messages",
-    "account": "b2f4d7c2e9b00102",
-    "includeRaw": false,
-    "x": 190,
-    "y": 200,
-    "wires": [
-      [
-        "07f4d7c2e9b00107"
-      ]
-    ]
-  },
-  {
-    "id": "07f4d7c2e9b00107",
-    "type": "debug",
-    "z": "a1f4d7c2e9b00101",
-    "name": "Incoming debug",
-    "active": true,
-    "tosidebar": true,
-    "complete": "true",
-    "targetType": "full",
-    "x": 470,
-    "y": 200,
-    "wires": []
-  },
-  {
-    "id": "18f4d7c2e9b00108",
-    "type": "inject",
-    "z": "a1f4d7c2e9b00101",
-    "name": "Read last 5",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "payload": "",
-    "payloadType": "date",
-    "x": 150,
-    "y": 300,
-    "wires": [
-      [
-        "29f4d7c2e9b00109"
-      ]
-    ]
-  },
-  {
-    "id": "29f4d7c2e9b00109",
-    "type": "whatsapp-api-history",
-    "z": "a1f4d7c2e9b00101",
-    "name": "Recent Chat History",
-    "account": "b2f4d7c2e9b00102",
-    "peer": "393331234567@s.whatsapp.net",
-    "limit": "5",
-    "includeRaw": false,
-    "x": 450,
-    "y": 300,
-    "wires": [
-      [
-        "3af4d7c2e9b0010a"
-      ]
-    ]
-  },
-  {
-    "id": "3af4d7c2e9b0010a",
-    "type": "debug",
-    "z": "a1f4d7c2e9b00101",
-    "name": "History debug",
-    "active": true,
-    "tosidebar": true,
-    "complete": "true",
-    "targetType": "full",
-    "x": 730,
-    "y": 300,
-    "wires": []
   }
 ]
 ```
 
-## Message contract
+`messages` is oldest first and holds the newest ones up to the limit set in the node; `unreadCount` counts them all. `msg.whatsapp` holds `chatCount`, `unreadCount` and `connected`. If the phone is not linked, the node raises an error that a *catch* node can handle.
 
-Incoming and action nodes use this shape:
+**whatsapp in** sets `msg.payload` to the text, `msg.topic` to the chat name and `msg.whatsapp` to the message, with its chat in `msg.whatsapp.chat`.
 
-- `msg.payload`: the main payload for the node
-- `msg.whatsapp`: normalized WhatsApp metadata
+**whatsapp media** needs `msg.payload = { chatId, id }`, the ids of a chat and of one of its messages, and returns the file as a Buffer in `msg.payload`. It raises an error if the file cannot be downloaded. Files over 20 MB are refused.
 
-Common metadata fields:
+An example flow is in Node-RED under Import > Examples.
 
-- `msg.whatsapp.peer`: `{ id, type, title, ref }`
-- `msg.whatsapp.chatId`
-- `msg.whatsapp.senderId`
-- `msg.whatsapp.messageId`
-- `msg.whatsapp.media`
-- `msg.whatsapp.raw` when the node is configured with `Include Raw`
+## Your data
 
-## Send node input patterns
+Everything is in `whatsapp-sessions/<account id>.db` in the Node-RED folder: the keys of the linked device and the recent messages, unencrypted. Anyone who can read that file can read your WhatsApp, so keep it private and out of shared backups. Read messages are deleted after 7 days, or the time set in the account. Unread ones stay until you read them, up to 2000 per chat.
 
-Text only:
+## License
 
-```json
-{
-  "payload": "hello from Node-RED",
-  "whatsapp": {
-    "peer": "393331234567@s.whatsapp.net"
-  }
-}
-```
-
-Media with a file path:
-
-```json
-{
-  "payload": "daily report",
-  "whatsapp": {
-    "peer": "393331234567@s.whatsapp.net",
-    "mediaPath": "/tmp/report.pdf"
-  }
-}
-```
-
-Media with a Buffer:
-
-```js
-msg.payload = Buffer.from("file-bytes");
-msg.whatsapp = {
-  peer: "393331234567@s.whatsapp.net",
-  fileName: "image.jpg",
-  caption: "generated by a flow",
-  mimeType: "image/jpeg"
-};
-return msg;
-```
+MIT

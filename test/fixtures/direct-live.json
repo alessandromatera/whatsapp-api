@@ -1,0 +1,221 @@
+{
+ "note": "1:1 chat: two messages, read on the phone (read-self receipt), own reply, marked unread (-1), opened (0).",
+ "me": {
+  "id": "3900000000001:57@s.whatsapp.net",
+  "lid": "10000000000001:57@lid",
+  "name": "Person 1"
+ },
+ "batches": [
+  {
+   "at": 1767226508421,
+   "events": {
+    "chats.update": [
+     {
+      "id": "10000000000036@lid",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767226508
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "10000000000036@lid",
+        "remoteJidAlt": "3900000000019@s.whatsapp.net",
+        "fromMe": false,
+        "id": "MSG00388",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226508,
+       "pushName": "Person 52",
+       "message": {
+        "conversation": "text 199",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000036@lid",
+      "notify": "Person 52"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226510314,
+   "events": {
+    "chats.update": [
+     {
+      "id": "10000000000036@lid",
+      "unreadCount": 1,
+      "conversationTimestamp": 1767226510
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "10000000000036@lid",
+        "remoteJidAlt": "3900000000019@s.whatsapp.net",
+        "fromMe": false,
+        "id": "MSG00389",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226510,
+       "pushName": "Person 52",
+       "message": {
+        "conversation": "text 256",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    },
+    "contacts.update": [
+     {
+      "id": "10000000000036@lid",
+      "notify": "Person 52"
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226529831,
+   "events": {
+    "messages.update": [
+     {
+      "key": {
+       "remoteJid": "10000000000036@lid",
+       "fromMe": false,
+       "id": "MSG00388"
+      },
+      "update": {
+       "status": 4
+      }
+     },
+     {
+      "key": {
+       "remoteJid": "10000000000036@lid",
+       "fromMe": false,
+       "id": "MSG00389"
+      },
+      "update": {
+       "status": 4
+      }
+     }
+    ],
+    "message-receipt.update": [
+     {
+      "key": {
+       "remoteJid": "10000000000036@lid",
+       "fromMe": false,
+       "id": "MSG00388"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767226529
+      }
+     },
+     {
+      "key": {
+       "remoteJid": "10000000000036@lid",
+       "fromMe": false,
+       "id": "MSG00389"
+      },
+      "receipt": {
+       "userJid": "10000000000001@lid",
+       "readTimestamp": 1767226529
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226563247,
+   "events": {
+    "chats.update": [
+     {
+      "id": "10000000000036@lid",
+      "conversationTimestamp": 1767226563
+     }
+    ],
+    "messages.upsert": {
+     "type": "notify",
+     "messages": [
+      {
+       "key": {
+        "remoteJid": "10000000000036@lid",
+        "remoteJidAlt": "3900000000019@s.whatsapp.net",
+        "fromMe": true,
+        "id": "MSG00390",
+        "addressingMode": "lid"
+       },
+       "messageTimestamp": 1767226563,
+       "pushName": "Person 1",
+       "status": 2,
+       "message": {
+        "conversation": "text 199",
+        "messageContextInfo": {}
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "at": 1767226564595,
+   "events": {
+    "messages.update": [
+     {
+      "key": {
+       "remoteJid": "10000000000036@lid",
+       "fromMe": true,
+       "id": "MSG00390"
+      },
+      "update": {
+       "status": 3
+      }
+     }
+    ],
+    "message-receipt.update": [
+     {
+      "key": {
+       "remoteJid": "10000000000036@lid",
+       "fromMe": true,
+       "id": "MSG00390"
+      },
+      "receipt": {
+       "userJid": "10000000000036@lid",
+       "receiptTimestamp": 1767226564
+      }
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226574412,
+   "events": {
+    "chats.update": [
+     {
+      "id": "10000000000036@lid",
+      "unreadCount": -1
+     }
+    ]
+   }
+  },
+  {
+   "at": 1767226585827,
+   "events": {
+    "chats.update": [
+     {
+      "id": "10000000000036@lid",
+      "unreadCount": 0
+     }
+    ]
+   }
+  }
+ ]
+}
